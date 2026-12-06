@@ -88,26 +88,31 @@ atenu es (c) 2026 piruetas SpA / Aarón Montoya-Moraga.
 
 Ver [LICENSE.md](./LICENSE.md) para los detalles. El repositorio sigue la especificación [REUSE](https://reuse.software/).
 
-### Pendiente antes de certificar con OSHWA
+### Antes de certificar con OSHWA
 
-atenu todavía no está postulado a la certificación de [OSHWA](https://certification.oshwa.org/). Antes de postular hay que corregir las licencias de algunos archivos de terceros en las `bibliotecas/` de cada revisión: hoy [REUSE.toml](./REUSE.toml) los marca como CERN-OHL-P-2.0 de piruetas junto con todo `hardware/**`, pero no son trabajo propio.
+atenu todavía no está postulado a la certificación de [OSHWA](https://certification.oshwa.org/). Antes de postular había que corregir las licencias de algunos archivos de terceros en las `bibliotecas/` de cada revisión: [REUSE.toml](./REUSE.toml) los marcaba como CERN-OHL-P-2.0 de piruetas junto con todo `hardware/**`, pero no son trabajo propio. Ahora cada uno tiene su propia anotación en [REUSE.toml](./REUSE.toml) y su crédito en [Modelos y huellas de terceros](#modelos-y-huellas-de-terceros).
 
 | Archivo | Origen | Licencia | Cómo se verificó |
 | --- | --- | --- | --- |
 | `PJ398SM.step` (modelo 3D del jack) | [clacktronics/AudioJacks](https://github.com/clacktronics/AudioJacks), "Copyright (c) 2021 Barwise" | MIT | archivo idéntico (mismo hash) |
 | `Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical.kicad_mod` (huella del jack) | [clacktronics/AudioJacks](https://github.com/clacktronics/AudioJacks), convertida al formato nuevo de KiCad | MIT | mismo nombre, descripción y etiquetas |
-| `ALPHA-RD901F-40.step` (modelo 3D del potenciómetro) | [dhaillant/kicad-3dmodels](https://github.com/dhaillant/kicad-3dmodels), commit `e87a021` (2018-09-09) | GPL-3.0 | archivo idéntico (mismo hash); la licencia del repositorio es anterior a ese commit |
-| Huella del potenciómetro (`POT_TH_Alps_RK09K_Single_Vertical` en rev-a, `Potenciometro_Alpha_RD901F_Vertical` en rev-b) | muy probablemente la biblioteca de huellas de KiCad, rotada; en rev-b además con los pads 1 y 3 intercambiados | CC-BY-SA-4.0 con la excepción de KiCad para diseños | descripción igual a la de la biblioteca antigua de KiCad y misma geometría; probable, no confirmado |
-| `SOD-123FL_L2.8-W1.8-LS3.7-R-RD.step` / `.wrl` y `Diodo_SOD-123FL.kicad_mod` (solo en rev-b) | EasyEDA/LCSC, convertidos con `easyeda2kicad` | sin licencia clara | atenu no los usa: vienen en la copia completa de `popusintes` |
+| `ALPHA-RD901F-40.step` (modelo 3D del potenciómetro) y su fuente `ALPHA-RD901F-40.fcstd` | [dhaillant/kicad-3dmodels](https://github.com/dhaillant/kicad-3dmodels), commit `e87a021` (2018-09-09) | GPL-3.0-only | archivos idénticos (mismo hash); la licencia del repositorio es anterior a ese commit y no dice "o posterior" |
+| Huella del potenciómetro (`POT_TH_Alps_RK09K_Single_Vertical` en rev-a, `Potenciometro_Alpha_RD901F_Vertical` en rev-b) | `Potentiometer_Alps_RK09K_Single_Vertical` de la biblioteca de huellas de KiCad 5/6, rotada 90° y con pads de 2 mm; en rev-b además con los pads 1 y 3 intercambiados | CC-BY-SA-4.0 con la excepción de la biblioteca de KiCad | confirmado: las 9 líneas de serigrafía, 4 de courtyard, 4 de fab y los 5 pads coinciden con la versión de KiCad 5/6, y la descripción es la misma |
+| `SOD-123FL_L2.8-W1.8-LS3.7-R-RD.step` / `.wrl` y `Diodo_SOD-123FL.kicad_mod` (solo en rev-b) | EasyEDA/LCSC, convertidos con `easyeda2kicad` | sin licencia clara | quitados: atenu no los usaba, venían en la copia completa de `popusintes` |
 
 Los dos modelos 3D llegaron a través de la biblioteca BYOM de [popusintes-esquematicos-placas](https://github.com/piruetasxyz/popusintes-esquematicos-placas), que no trae archivo de licencia ni indica de dónde salieron sus archivos.
 
+El error de los potenciómetros de rev-a viene de la misma huella: KiCad 7 invirtió el orden de los pads de `Potentiometer_Alps_RK09K_Single_Vertical` (en KiCad 5/6 el pad 3 está en y = −5; desde KiCad 7, en y = +5). rev-a copió la versión antigua; rev-b, con los pads 1 y 3 intercambiados, queda con la misma numeración que la huella actual de KiCad.
+
+Hecho:
+
+- [x] Decidir el modelo 3D del potenciómetro: se mantiene el de dhaillant (GPL-3.0-only), con su fuente de FreeCAD `ALPHA-RD901F-40.fcstd` del mismo commit junto a cada `.step`, como pide la GPL. La otra opción, el modelo 3D `Potentiometer_Alps_RK09K_Single_Vertical` de KiCad, no existe: la huella de KiCad lo nombra, pero el archivo no está en la biblioteca de modelos 3D. El modelo solo se usa para la vista 3D y los renders; no cambia ningún archivo de fabricación.
+- [x] Agregar a [LICENSES](./LICENSES) los textos que faltaban: `MIT.txt`, `GPL-3.0-only.txt` y `LicenseRef-KiCad-library-exception.txt`.
+- [x] Agregar en [REUSE.toml](./REUSE.toml) una anotación por cada archivo de terceros, después de la de `hardware/**` para que la reemplace, en rev-a y en rev-b.
+- [x] Quitar de rev-b los archivos del diodo SOD-123FL, que atenu no usa y no tienen licencia clara. El DRC con paridad de esquemático sigue sin diferencias ni conexiones pendientes.
+- [x] Agregar una sección de [modelos y huellas de terceros](#modelos-y-huellas-de-terceros) a este README y a [LICENSE.md](./LICENSE.md), con créditos a clacktronics/Barwise, dhaillant y la biblioteca de KiCad.
+- [x] Correr `reuse lint` (está en [requirements.txt](./requirements.txt)): cumple la especificación REUSE 3.3, sin archivos sin licencia.
+
 Falta:
 
-- [ ] Decidir el modelo 3D del potenciómetro: mantener el de dhaillant (GPL-3.0) y agregar su fuente de FreeCAD, `ALPHA-RD901F-40.fcstd` del mismo commit, como pide la GPL; o reemplazarlo por el modelo 3D `Potentiometer_Alps_RK09K_Single_Vertical` de la biblioteca de KiCad, que es casi igual y tiene la licencia de la biblioteca de KiCad. Como el modelo es un archivo aparte que solo se usa para el render 3D, no debería afectar la licencia CERN-OHL-P-2.0 de la placa (lectura propia, no es asesoría legal).
-- [ ] Agregar a [LICENSES](./LICENSES) los textos que falten: `MIT.txt`, `GPL-3.0-only.txt` (si se mantiene el modelo de dhaillant) y una `LicenseRef` con la excepción de la biblioteca de KiCad.
-- [ ] Agregar en [REUSE.toml](./REUSE.toml) una anotación por cada archivo de terceros, después de la de `hardware/**` para que la reemplace, en rev-a y en rev-b.
-- [ ] Quitar de rev-b los archivos del diodo SOD-123FL, que atenu no usa y no tienen licencia clara.
-- [ ] Agregar una sección de modelos y huellas de terceros a este README y a [LICENSE.md](./LICENSE.md), con créditos a clacktronics/Barwise, dhaillant y la biblioteca de KiCad.
-- [ ] Hacer los mismos arreglos en [popusintes-esquematicos-placas](https://github.com/piruetasxyz/popusintes-esquematicos-placas), que es la fuente de la biblioteca `popusintes`, y en suma, que tiene los mismos archivos.
-- [ ] Correr `reuse lint` (está en [requirements.txt](./requirements.txt)) y revisar que no queden archivos sin licencia.
+- [ ] Hacer los mismos arreglos en [popusintes-esquematicos-placas](https://github.com/piruetasxyz/popusintes-esquematicos-placas), que es la fuente de la biblioteca `popusintes`. En suma ya están hechos los del jack, del modelo 3D y de la huella del potenciómetro; le faltan sus propios archivos de terceros (los del diodo SOD-123FL, que suma sí usa, y otras huellas que parecen de EasyEDA).
