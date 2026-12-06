@@ -50,6 +50,6 @@ path = ["README.md", "LICENSE.md", "REUSE.toml", ".gitignore", "requirements.txt
 SPDX-FileCopyrightText = "2026 piruetas SpA / Aarón Montoya-Moraga"
 SPDX-License-Identifier = "CC-BY-SA-4.0"
 
-# terceros/popusintes-cajas-paneles es un submodulo de git con su propia
-# licencia (MIT, ver su archivo LICENSE). reuse ignora los submodulos,
-# asi que no lleva anotacion aca.
+# terceros/popusintes-cajas-paneles y terceros/popusintes-spice son submodulos
+# de git con sus propias licencias (MIT y CERN-OHL-P-2.0, ver sus archivos de
+# licencia). reuse ignora los submodulos, asi que no llevan anotacion aca.

@@ -37,7 +37,7 @@ Como los potenciómetros son lineales (B100k), la curva es la misma en ambos sen
 
 ### Simulación
 
-rev-b se puede simular en KiCad (Inspeccionar → Simulador → Ejecutar). Los modelos de los conectores están en [bibliotecas/spice/eurorack.lib](./hardware/atenu-v-0-rev-b/bibliotecas/spice/eurorack.lib), adaptados de suma, para no agregar fuentes al esquemático: J1 y J3 se comportan como osciladores senoidales de 10 Vpp (J1 a 220 Hz, J3 a 330 Hz; se cambian con `amplitud` y `frecuencia` en Sim.Params), y J2 y J4 como la entrada de 100k de otro módulo. La posición de cada potenciómetro se cambia con `pos` en Sim.Params (0 = antihorario completo, 1 = horario completo).
+rev-b se puede simular en KiCad (Inspeccionar → Simulador → Ejecutar). Los modelos de los conectores están en `eurorack.lib` del submódulo [popusintes-spice](https://github.com/piruetasxyz/popusintes-spice), compartido entre los módulos de popusintes, para no agregar fuentes al esquemático: J1 y J3 se comportan como osciladores senoidales de 10 Vpp (J1 a 220 Hz, J3 a 330 Hz; se cambian con `amplitud` y `frecuencia` en Sim.Params), y J2 y J4 como la entrada de 100k de otro módulo. La posición de cada potenciómetro se cambia con `pos` en Sim.Params (0 = antihorario completo, 1 = horario completo).
 
 Con RV1 en `pos=0.75` y RV2 en `pos=0.25`, ngspice da 3.16 V y 1.05 V de pico en las salidas, para 5 V de pico en las entradas (ganancia 0.63 y 0.21; la carga de 100k baja un poco la ganancia respecto a la posición del potenciómetro).
 
@@ -53,12 +53,13 @@ En [hardware/atenu-v-0-rev-b](./hardware/atenu-v-0-rev-b):
 
 ## Estructura del repositorio
 
-- [hardware/atenu-v-0-rev-b](./hardware/atenu-v-0-rev-b): proyecto de KiCad (esquemático y placa) de la revisión actual, los archivos fuente del diseño. Sus [bibliotecas](./hardware/atenu-v-0-rev-b/bibliotecas) incluyen la biblioteca propia `popusintes` con la huella corregida del potenciómetro, y los modelos SPICE en `spice/`. Van en el repositorio para que el proyecto de KiCad se abra sin instalar bibliotecas adicionales.
+- [hardware/atenu-v-0-rev-b](./hardware/atenu-v-0-rev-b): proyecto de KiCad (esquemático y placa) de la revisión actual, los archivos fuente del diseño. Sus [bibliotecas](./hardware/atenu-v-0-rev-b/bibliotecas) incluyen la biblioteca propia `popusintes` con la huella corregida del potenciómetro. Van en el repositorio para que el proyecto de KiCad se abra sin instalar bibliotecas adicionales.
 - [hardware/atenu-v-0-rev-b-fab](./hardware/atenu-v-0-rev-b-fab): gerbers y archivos de taladrado para fabricar la placa de la revisión actual.
 - [hardware/atenu-v-0-rev-a](./hardware/atenu-v-0-rev-a) y [hardware/atenu-v-0-rev-a-fab](./hardware/atenu-v-0-rev-a-fab): revisión anterior, con los potenciómetros al revés.
 - [panel/atenu-v-0-rev-b](./panel/atenu-v-0-rev-b): archivos fuente de OpenSCAD del panel de 5 HP para la placa rev-b. Se abre [atenu.scad](./panel/atenu-v-0-rev-b/atenu.scad).
 - [panel/atenu-v-0-rev-a](./panel/atenu-v-0-rev-a): panel de 5 HP para la placa rev-a. Los agujeros son los mismos que en rev-b; solo cambia la versión grabada, que está en [versiones.scad](./panel/atenu-v-0-rev-a/versiones.scad).
 - [terceros/popusintes-cajas-paneles](https://github.com/piruetasxyz/popusintes-cajas-paneles): submódulo de git con las constantes eurorack y las funciones y módulos de OpenSCAD compartidos entre las cajas y paneles de popusintes. Para clonar el repositorio con el submódulo: `git clone --recursive https://github.com/piruetasxyz/atenu.git`, o `git submodule update --init` si ya estaba clonado.
+- [terceros/popusintes-spice](https://github.com/piruetasxyz/popusintes-spice): submódulo de git con los modelos SPICE compartidos entre los módulos de popusintes, que usan los campos `Sim.Library` del esquemático (con la ruta `../../terceros/popusintes-spice/`). Se clona junto con el otro submódulo.
 - [docs](./docs): documentación, publicada en <https://piruetas.xyz/atenu/>. Las capturas del esquemático y de la placa, y la tabla de Bill of materials, las genera [kicad-retrata](https://github.com/piruetasxyz/kicad-retrata) en cada push (ver [kicad-retrata.yml](./kicad-retrata.yml)).
 - [LICENSES](./LICENSES): textos completos de las licencias.
 
@@ -84,6 +85,7 @@ atenu es (c) 2026 piruetas SpA / Aarón Montoya-Moraga.
 - Panel (`panel/`): [CC-BY-SA-4.0](./LICENSES/CC-BY-SA-4.0.txt).
 - Documentación (`docs/`): [CC-BY-SA-4.0](./LICENSES/CC-BY-SA-4.0.txt).
 - Biblioteca compartida (`terceros/popusintes-cajas-paneles`): submódulo con su propia licencia, MIT.
+- Modelos SPICE (`terceros/popusintes-spice`): submódulo con su propia licencia, CERN-OHL-P-2.0.
 - El nombre, logo y marca de piruetas no están cubiertos por estas licencias: ver [LicenseRef-piruetas-branding](./LICENSES/LicenseRef-piruetas-branding.txt).
 
 Ver [LICENSE.md](./LICENSE.md) para los detalles. El repositorio sigue la especificación [REUSE](https://reuse.software/).
