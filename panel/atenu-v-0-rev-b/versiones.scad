@@ -36,3 +36,7 @@ ATENU_JACK_REBAJE_HONDO = ATENU_PANEL_PROFUNDIDAD - (PANEL_PROFUNDIDAD - JACK_RE
 // se doble (rigidez ~2x, crece con el cubo del espesor). el rebaje de
 // los jacks pasa de 1.2 a 1.8 mm de hondo, asi la zona del jack sigue
 // en 1.2 mm y la tuerca alcanza la misma rosca
+//
+// noviembre 2026: el stl se exporta con la cara frontal contra la cama
+// (giro de 180 grados en torno al eje y en atenu.scad), para que el
+// frente tenga la textura de la cama. la geometria no cambia
