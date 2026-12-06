@@ -5,6 +5,29 @@ path = "hardware/**"
 SPDX-FileCopyrightText = "2026 piruetas SpA / Aarón Montoya-Moraga"
 SPDX-License-Identifier = "CERN-OHL-P-2.0"
 
+# Jack de 3.5 mm de clacktronics/AudioJacks (MIT), presente en
+# cada revisión. Va después de hardware/** para que esta anotación la reemplace.
+[[annotations]]
+path = ["hardware/**/PJ398SM.step", "hardware/**/Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical.kicad_mod"]
+SPDX-FileCopyrightText = "2021 Barwise"
+SPDX-License-Identifier = "MIT"
+
+# Modelo 3D del potenciómetro Alpha RD901F de dhaillant/kicad-3dmodels
+# (GPL-3.0), commit e87a021, sin cambios: el .step que usa KiCad y su fuente
+# de FreeCAD (.fcstd), que la GPL pide distribuir junto al .step.
+[[annotations]]
+path = ["hardware/**/ALPHA-RD901F-40.step", "hardware/**/ALPHA-RD901F-40.fcstd"]
+SPDX-FileCopyrightText = "2018 David Haillant"
+SPDX-License-Identifier = "GPL-3.0-only"
+
+# Huella del potenciómetro: es Potentiometer_Alps_RK09K_Single_Vertical de la
+# biblioteca de KiCad 5/6, rotada 90°, con pads de 2 mm. En rev-b además con
+# los pads 1 y 3 intercambiados, que es la numeración de KiCad 7 en adelante.
+[[annotations]]
+path = ["hardware/**/POT_TH_Alps_RK09K_Single_Vertical.kicad_mod", "hardware/**/Potenciometro_Alpha_RD901F_Vertical.kicad_mod"]
+SPDX-FileCopyrightText = ["KiCad Library contributors", "2026 piruetas SpA / Aarón Montoya-Moraga"]
+SPDX-License-Identifier = "CC-BY-SA-4.0 WITH LicenseRef-KiCad-library-exception"
+
 [[annotations]]
 path = ["panel/**", "docs/**"]
 SPDX-FileCopyrightText = "2026 piruetas SpA / Aarón Montoya-Moraga"
@@ -23,7 +46,7 @@ SPDX-FileCopyrightText = "2026 piruetas SpA / Aarón Montoya-Moraga"
 SPDX-License-Identifier = "LicenseRef-piruetas-branding"
 
 [[annotations]]
-path = ["README.md", "LICENSE.md", "REUSE.toml", ".gitignore", "requirements.txt", "kicad-retrata.yml", ".github/**"]
+path = ["README.md", "LICENSE.md", "REUSE.toml", ".gitignore", "requirements.txt", "kicad-retrata.yml", ".gitmodules", ".github/**"]
 SPDX-FileCopyrightText = "2026 piruetas SpA / Aarón Montoya-Moraga"
 SPDX-License-Identifier = "CC-BY-SA-4.0"
 
