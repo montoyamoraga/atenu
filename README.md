@@ -70,6 +70,12 @@ Como es hardware de código abierto, los archivos fuente de KiCad, los archivos 
 
 - Aarón Montoya-Moraga: investigación, esquemático, PCB, panel, fabricación y documentación.
 
+### Modelos y huellas de terceros
+
+- Huella `Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical` y modelo 3D `PJ398SM.step` del jack de 3.5 mm: de [clacktronics/AudioJacks](https://github.com/clacktronics/AudioJacks), (c) 2021 Barwise, licencia [MIT](./LICENSES/MIT.txt). La huella está convertida al formato nuevo de KiCad; el modelo 3D está sin cambios.
+- Modelo 3D `ALPHA-RD901F-40.step` del potenciómetro, con su fuente de FreeCAD `ALPHA-RD901F-40.fcstd`: de [dhaillant/kicad-3dmodels](https://github.com/dhaillant/kicad-3dmodels) (commit `e87a021`), (c) 2018 David Haillant, licencia [GPL-3.0](./LICENSES/GPL-3.0-only.txt). Sin cambios. Solo se usa para la vista 3D y los renders: no afecta los archivos de fabricación ni la licencia de la placa.
+- Huella del potenciómetro (`POT_TH_Alps_RK09K_Single_Vertical` en rev-a, `Potenciometro_Alpha_RD901F_Vertical` en rev-b): basada en `Potentiometer_Alps_RK09K_Single_Vertical` de la [biblioteca de huellas de KiCad](https://gitlab.com/kicad/libraries/kicad-footprints) 5/6, rotada 90° y con pads de 2 mm; en rev-b además con los pads 1 y 3 intercambiados. Licencia [CC-BY-SA-4.0](./LICENSES/CC-BY-SA-4.0.txt) con la [excepción de la biblioteca de KiCad](./LICENSES/LicenseRef-KiCad-library-exception.txt), que deja usar la huella en diseños sin que el diseño quede bajo CC-BY-SA.
+
 ## Licencia
 
 atenu es (c) 2026 piruetas SpA / Aarón Montoya-Moraga.
